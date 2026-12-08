@@ -37,12 +37,8 @@
 <section>
   <p class="num">Question 1</p>
   <h2>If you're the CPO of Better Stack, what would you do differently? What should we work on next?</h2>
-  <ul>
-    <li>Make the existing products trustworthy for new customers before adding new ones. The core is fast and well connected; what's missing is telling people when their setup is wrong.</li>
-    <li><b>First:</b> a status on every data source showing what's arriving and what's being rejected. Every setup mistake I made was silent (videos 1 and 5).</li>
-    <li><b>Then:</b> one page per failure (error, trace, logs and visitor session together), a reminder for unanswered incidents on the free plan, and buttons to split or merge error groups.</li>
-    <li>The new hosting products can wait: they don't help today's customers get value faster.</li>
-  </ul>
+  <p>I'd take advantage of the new cloud products and make sure we have solutions that provide resources for trending topics like sandboxes for agents or easy to setup pipelines for AI training.</p>
+  <p>For the current structure, given that I used a short available time to explore, it took me some time to understand how the different apps play together (incidents, telemetry, errors and RUM). If I'm correct, what seems to be some bugs sit in the gaps between the apps. For example, in the small test app I did I made purchase fail on purpose, when I searched for the recording I thought it didn't exist but it was on the RUM page not on the Error Tracking page (video 6).</p>
 </section>
 
 <section>
@@ -62,9 +58,8 @@
   <p class="num">Question 3</p>
   <h2>What should we improve about the onboarding experience?</h2>
   <ul>
-    <li>Getting data in is fast. Knowing whether it arrived is the hard part.</li>
-    <li>With a wrong password (token), the logging library reports success to the code, and Better Stack shows no error anywhere.</li>
-    <li>Paid features aren't labelled until you click them.</li>
+    <li>Paid features aren't labelled until you click them (escalation policies, phone call alerts, on-call schedules) (video 2).</li>
+    <li>Send a log with a fake token, then with the real one. The code sees the same result (video 1).</li>
   </ul>
   <figure>
     <video controls preload="none" poster="videos/01-wrong-token-fails-silently.jpg"><source src="videos/01-wrong-token-fails-silently.mp4" type="video/mp4"></video>
@@ -79,12 +74,7 @@
 <section>
   <p class="num">Question 4</p>
   <h2>What should we improve about Incidents?</h2>
-  <ul>
-    <li>Detection is excellent: an incident opened about 25 seconds after the site broke, with a detailed timeline.</li>
-    <li>But if nobody responds, nobody is reminded. On the free plan there's no second alert at all.</li>
-    <li>The status page turns red but posts no message for customers, and a new page starts with 88 grey "no data" days.</li>
-    <li>The monitor says "every 3 minutes" but actually checks about every 30 seconds.</li>
-  </ul>
+  <p>The public status page, where customers check if website is working, turned red within about 90 seconds of me taking my test shop offline, but it showed customers no message explaining the problem. A new status page also shows a 90-day history bar; since I had just started, 88 of those days appeared grey ('no data'), which can look strange (video 4).</p>
   <figure>
     <video controls preload="none" poster="videos/03-incident-detection-and-no-reminder.jpg"><source src="videos/03-incident-detection-and-no-reminder.mp4" type="video/mp4"></video>
     <figcaption><b>Video 3:</b> break the site, don't acknowledge the alert, wait 5 minutes: one email, then silence.</figcaption>
@@ -99,9 +89,8 @@
   <p class="num">Question 5</p>
   <h2>What should we improve about Telemetry?</h2>
   <ul>
-    <li>Following one failure works well: from an error, two clicks reach its trace (including the visitor's browser) and its logs. Only the link to the visitor's session is broken.</li>
-    <li>Bad data is accepted silently: one odd value changes how a whole field is typed.</li>
-    <li>Missing data is invisible: when metrics stopped arriving, nothing said so.</li>
+    <li>Bad data is accepted silently: one odd value changes how a whole field is typed. For example, <code>duration_ms</code> is normally a number like 3000; after one log sent the word "fast" instead, Better Stack listed the whole field as text. Same with <code>level</code>: one log with 3 instead of "error" turned the whole field into a number (video 5).</li>
+    <li>Missing data is invisible: when metrics stopped arriving, nothing said so. For example, for 25 minutes my app sent traces but no metrics (my own setup mistake), and the source page only showed the date data last arrived. That moment wasn't filmed; video 5 shows the source has no status per data type.</li>
   </ul>
   <figure>
     <video controls preload="none" poster="videos/06-one-failure-end-to-end.jpg"><source src="videos/06-one-failure-end-to-end.mp4" type="video/mp4"></video>
@@ -117,9 +106,7 @@
   <p class="num">Question 6</p>
   <h2>What should we improve about Error tracking?</h2>
   <ul>
-    <li>Two different problems thrown from the same line of code end up in one group, and the second one disappears from view. Splitting them requires writing code.</li>
-    <li>"Unhandled" means "not reviewed yet" here, not "crashed" as in Sentry, which is confusing.</li>
-    <li>Releases work well: a fixed error that comes back is flagged, but up to a minute late.</li>
+    <li>"Unhandled" means "not reviewed yet" here, not "crashed" as in Sentry, which is confusing to me (video 7).</li>
   </ul>
   <figure>
     <video controls preload="none" poster="videos/07-error-grouping-and-unhandled.jpg"><source src="videos/07-error-grouping-and-unhandled.mp4" type="video/mp4"></video>
@@ -134,12 +121,7 @@
 <section>
   <p class="num">Question 7</p>
   <h2>What should we improve about Real user monitoring?</h2>
-  <ul>
-    <li>One script gives errors, page speed and session replays, which is a strong offer.</li>
-    <li>But the script is heavy (about 100 KB to download) because it always includes the replay recorder.</li>
-    <li>A robot with contradictory browser details was counted as a real visitor.</li>
-    <li>Privacy defaults lean towards collecting: every visit is recorded and IP addresses are stored.</li>
-  </ul>
+  <p>Shortly after my test site went live, a visitor from a data center loaded it for 0.05 seconds. Its browser identified itself as Linux in the user agent but as Windows in the platform field. Flagging visits with contradictory details like this would keep the visitor stats cleaner (video 9).</p>
   <figure>
     <video controls preload="none" poster="videos/09-rum-script-weight-and-bots.jpg"><source src="videos/09-rum-script-weight-and-bots.mp4" type="video/mp4"></video>
     <figcaption><b>Video 9:</b> measure the script's size, see what's inside, and look at the first "visitor".</figcaption>
