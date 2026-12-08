@@ -37,8 +37,8 @@
 <section>
   <p class="num">Question 1</p>
   <h2>If you're the CPO of Better Stack, what would you do differently? What should we work on next?</h2>
-  <p>I'd take advantage of the new cloud products and make sure we have solutions that provide resources for trending topics like sandboxes for agents or easy to setup pipelines for AI training.</p>
-  <p>For the current structure, given that I used a short available time to explore, it took me some time to understand how the different apps play together (incidents, telemetry, errors and RUM). If I'm correct, what seems to be some bugs sit in the gaps between the apps. For example, in the small test app I did I made purchase fail on purpose, when I searched for the recording I thought it didn't exist but it was on the RUM page not on the Error Tracking page (video 6).</p>
+  <p>I'd take advantage of the new cloud products and make sure we have solutions that provide resources for trending topics like sandboxes for agents or easy-to-set-up pipelines for AI training.</p>
+  <p>For the current structure, given that I used a short available time to explore, it took me some time to understand how the different apps play together (incidents, telemetry, errors and RUM). If I'm correct, some of the bugs I found sit in the gaps between the apps. For example, in my small test app I made a purchase fail on purpose. When I looked for the customer's session from the Error Tracking page, it said nothing was found, but the session was there on the RUM page (video 6).</p>
 </section>
 
 <section>
@@ -47,7 +47,7 @@
   <p class="lead">No serious ones. Five small ones held up when I retried them:</p>
   <ul>
     <li>The error list and the error page show different "latest" messages, and often neither is the newest (video 7).</li>
-    <li>"View session replays" on an error searches the wrong app and finds nothing (video 6).</li>
+    <li>"View session replays" on the Error Tracking page finds nothing, because it looks in the errors app instead of the RUM app (video 6).</li>
     <li>"Trace duration" shows under 2 ms for a trace that contains a 700 ms page load (video 6).</li>
     <li>"Alert the entire team after 3 minutes" does nothing when there's no on-call rota, and doesn't say so (video 3).</li>
     <li>The visitor sessions list misses sessions that exist in the raw data (video 9).</li>
@@ -59,7 +59,7 @@
   <h2>What should we improve about the onboarding experience?</h2>
   <ul>
     <li>Paid features aren't labelled until you click them (escalation policies, phone call alerts, on-call schedules) (video 2).</li>
-    <li>Send a log with a fake token, then with the real one. The code sees the same result (video 1).</li>
+    <li>A wrong token fails silently: I sent a log with a fake token, then with the real one, and the code saw the same result. Better Stack didn't show an error either (video 1).</li>
   </ul>
   <figure>
     <video controls preload="none" poster="videos/01-wrong-token-fails-silently.jpg"><source src="videos/01-wrong-token-fails-silently.mp4" type="video/mp4"></video>
@@ -74,7 +74,7 @@
 <section>
   <p class="num">Question 4</p>
   <h2>What should we improve about Incidents?</h2>
-  <p>The public status page, where customers check if website is working, turned red within about 90 seconds of me taking my test shop offline, but it showed customers no message explaining the problem. A new status page also shows a 90-day history bar; since I had just started, 88 of those days appeared grey ('no data'), which can look strange (video 4).</p>
+  <p>The public status page, where customers check if the website is working, turned red within about 90 seconds of me taking my test shop offline, but it showed customers no message explaining the problem. A new status page also shows a 90-day history bar; since I had just started, 88 of those days appeared grey ('no data'), which can look strange (video 4).</p>
   <figure>
     <video controls preload="none" poster="videos/03-incident-detection-and-no-reminder.jpg"><source src="videos/03-incident-detection-and-no-reminder.mp4" type="video/mp4"></video>
     <figcaption><b>Video 3:</b> break the site, don't acknowledge the alert, wait 5 minutes: one email, then silence.</figcaption>
@@ -121,7 +121,7 @@
 <section>
   <p class="num">Question 7</p>
   <h2>What should we improve about Real user monitoring?</h2>
-  <p>Shortly after my test site went live, a visitor from a data center loaded it for 0.05 seconds. Its browser identified itself as Linux in the user agent but as Windows in the platform field. Flagging visits with contradictory details like this would keep the visitor stats cleaner (video 9).</p>
+  <p>Shortly after my test site went live, a visitor from a data center loaded it for 0.05 seconds. Its browser identified itself as Linux in the user agent but as Windows in the platform field, and Better Stack still counted it as a real person. Flagging visits with contradictory details like this would keep the visitor stats cleaner (video 9).</p>
   <figure>
     <video controls preload="none" poster="videos/09-rum-script-weight-and-bots.jpg"><source src="videos/09-rum-script-weight-and-bots.mp4" type="video/mp4"></video>
     <figcaption><b>Video 9:</b> measure the script's size, see what's inside, and look at the first "visitor".</figcaption>
