@@ -3,352 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Better Stack: product review</title>
 <style>
-  :root {
-    --bg: #fbfbfa; --fg: #1d1f23; --muted: #5d636e; --line: #e3e4e7; --card: #ffffff;
-    --accent: #5b4bdb; --good: #1f8a4c; --bad: #c2362f; --code: #f1f1f4;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #101216; --fg: #e7e9ee; --muted: #9aa1ad; --line: #2a2e36; --card: #171a20; --accent: #a89cff; --good: #5cc98b; --bad: #ff7b72; --code: #1f232b; }
-  }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
-  main { max-width: 880px; margin: 0 auto; padding: 48px 22px 96px; }
-  header h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
-  .lede { color: var(--muted); margin: 0 0 22px; }
-  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 15px; color: var(--muted); margin: 0 0 28px; }
-  .facts dt { font-weight: 600; color: var(--fg); }
-  .facts dd { margin: 0; }
-  nav.toc { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 14px 18px; margin: 0 0 40px; }
-  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 15px; }
-  nav.toc a { color: var(--fg); text-decoration: none; }
-  nav.toc a:hover { color: var(--accent); }
-  section.q { border-top: 1px solid var(--line); padding-top: 34px; margin-top: 46px; }
-  .qlabel { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
-  h2 { font-size: 26px; line-height: 1.25; margin: 0 0 16px; letter-spacing: -.01em; }
-  h3 { font-size: 19px; margin: 28px 0 6px; }
-  .summary { font-size: 18px; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; vertical-align: 2px; margin-right: 6px; }
-  .tag.good { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
-  .tag.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
-  details.steps { margin: 8px 0 4px; border-left: 3px solid var(--line); padding: 2px 0 2px 14px; }
-  details.steps summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--muted); }
-  details.steps ol { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
-  .fix { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 24px 0 0; }
-  .fix b { color: var(--accent); }
-  figure.video { margin: 26px 0 8px; }
-  figure.video video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; display: block; }
-  figure.video figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
-  figure.video figcaption b { color: var(--fg); }
-  code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code); padding: 1px 5px; border-radius: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0; }
-  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
-  th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-  td.n { width: 28px; color: var(--muted); }
-  td.v { width: 70px; white-space: nowrap; }
-  a { color: var(--accent); }
-  ol.plan > li { margin-bottom: 10px; }
-  .note { font-size: 14px; color: var(--muted); }
-  footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 20px; font-size: 14px; color: var(--muted); }
-  @media (max-width: 640px) { nav.toc ol { columns: 1; } .facts { grid-template-columns: 1fr; } }
+  body { margin: 0; background: #ffffff; color: #1f2328; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 120px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 20px; letter-spacing: -.015em; }
+  .intro p { margin: 0 0 14px; color: #3d434b; }
+  section { margin-top: 72px; }
+  .num { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b5bd6; margin: 0 0 8px; }
+  h2 { font-size: 24px; line-height: 1.3; margin: 0 0 18px; letter-spacing: -.01em; }
+  .lead { margin: 0 0 12px; }
+  ul { margin: 0 0 8px; padding-left: 22px; }
+  li { margin-bottom: 10px; }
+  figure { margin: 28px 0 0; }
+  video { width: 100%; display: block; border-radius: 10px; border: 1px solid #e4e6ea; background: #0b0f14; }
+  figcaption { font-size: 15px; color: #59636e; margin-top: 8px; }
+  code { font: 14.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f3f4f6; padding: 1px 5px; border-radius: 4px; }
+  a { color: #6b5bd6; }
+  footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid #e4e6ea; font-size: 14px; color: #6e7781; }
 </style>
 </head>
 <body>
 <main>
 
-<header>
-  <h1>Better Stack: product review</h1>
-  <p class="lede">I connected a small test shop to every Better Stack product on the free plan, broke it on purpose, and recorded how Better Stack reacted. Every finding below has steps to reproduce it and a video recorded live.</p>
-  <dl class="facts">
-    <dt>Tested</dt><dd>7 December 2026; re-tested on camera 8 December. Free plan, US data region. All times UTC.</dd>
-    <dt>Test app</dt><dd><a href="https://betterstack.johnboxcodes.com">betterstack.johnboxcodes.com</a>: a shop (Node.js, Express, SQLite) with a checkout, a slow page, and a <code>/health</code> page that can be switched to fail.</dd>
-    <dt>Connected</dt><dd>Logs (<code>@logtail/node</code>), traces and metrics (OpenTelemetry), server errors (Sentry SDK), browser tag <code>b.js</code> (RUM + frontend errors), one uptime monitor from 4 regions, one status page.</dd>
-    <dt>Videos</dt><dd>9 videos, 1–4 minutes each. Each has a UTC clock and captions on screen. <a href="#how">How they were made</a>.</dd>
-  </dl>
-  <nav class="toc" aria-label="Questions">
-    <ol>
-      <li><a href="#cpo">If I were CPO: what I'd do differently, what's next</a></li>
-      <li><a href="#bugs">Did you find any bugs?</a></li>
-      <li><a href="#onboarding">Onboarding</a></li>
-      <li><a href="#incidents">Incidents</a></li>
-      <li><a href="#telemetry">Telemetry</a></li>
-      <li><a href="#errors">Error tracking</a></li>
-      <li><a href="#rum">Real user monitoring</a></li>
-    </ol>
-  </nav>
-</header>
+<h1>Better Stack: product review</h1>
+<div class="intro">
+  <p>I built a small online shop for this test (<a href="https://betterstack.johnboxcodes.com">betterstack.johnboxcodes.com</a>) and connected it to every Better Stack product on the free plan: logs, traces, error tracking, real user monitoring, an uptime monitor and a status page.</p>
+  <p>Then I broke it on purpose: wrong passwords, outages, failed purchases, odd data. Each video below shows one of those tests live, with a UTC clock on screen, so you can follow the steps and reproduce them.</p>
+</div>
 
-<!-- ============================================================ CPO -->
-<section class="q" id="cpo">
-  <p class="qlabel">Question 1</p>
-  <h2>If you're the CPO of Better Stack, what would you do differently? What products should we work on next?</h2>
-
-  <p class="summary">I'd spend the next quarter making the existing products trustworthy for new customers before adding new ones.</p>
-  <p>The core is strong. An outage was caught in about 25 seconds, data was searchable within 5–10 seconds, and logs, traces and errors all share one trace ID. From an error, two clicks reach its trace and its logs. What new customers lack is <b>confirmation that their setup is correct</b>: every configuration mistake I made was silent.</p>
-
-  <ol class="plan">
-    <li><b>First: a health check for each data connection.</b> A wrong token produced no error anywhere a user would look, and missing metrics went unnoticed for 25 minutes (<a href="#v1">video 1</a>, <a href="#v5">video 5</a>). Each source should show when each data type last arrived (logs, traces, metrics), the last rejected token, and how many events arrived altered or future-dated. The data already exists; I could compute all of it with one SQL query.<br>
-      <span class="note"><i>Measure:</i> the share of new sources receiving every expected data type within 24 h; the time from signup to the first useful search; "I can't see my data" tickets per 100 signups.</span></li>
-    <li><b>One failure, one page.</b> The links from an error to its trace and logs already work. The session-replay link is broken (<a href="#v6">video 6</a>). Fix it, then show trace, logs and session together on the error page.</li>
-    <li><b>A free-plan safety net:</b> one reminder when an incident has had no response for N minutes. Today a solo developer who misses the first email hears nothing more (<a href="#v3">video 3</a>).</li>
-    <li><b>Split and merge error groups with a button</b>, not with VRL code (<a href="#v7">video 7</a>).</li>
-    <li><b>Finish the rename.</b> "Better Uptime" and "Logtail" still appear in the uptime bot's user agent, the status-page domain and the SDK package names.</li>
-  </ol>
-
-  <p><b>New products:</b> the new hosting line (Postgres, Valkey, Kafka, Kubernetes) can wait. I'd judge every bet on three questions. Does it get existing customers to value faster? Does it reuse data we already collect? Can we measure the result within a quarter? Items 1 and 2 pass all three; a new hosting product passes none for today's customers.</p>
+<section>
+  <p class="num">Question 1</p>
+  <h2>If you're the CPO of Better Stack, what would you do differently? What should we work on next?</h2>
+  <ul>
+    <li>Make the existing products trustworthy for new customers before adding new ones. The core is fast and well connected; what's missing is telling people when their setup is wrong.</li>
+    <li><b>First:</b> a status on every data source showing what's arriving and what's being rejected. Every setup mistake I made was silent (videos 1 and 5).</li>
+    <li><b>Then:</b> one page per failure (error, trace, logs and visitor session together), a reminder for unanswered incidents on the free plan, and buttons to split or merge error groups.</li>
+    <li>The new hosting products can wait: they don't help today's customers get value faster.</li>
+  </ul>
 </section>
 
-<!-- ============================================================ BUGS -->
-<section class="q" id="bugs">
-  <p class="qlabel">Question 2</p>
+<section>
+  <p class="num">Question 2</p>
   <h2>Did you find any bugs?</h2>
-  <p class="summary">No serious ones. I only call something a bug after retrying it and ruling out my own configuration.</p>
-
-  <table>
-    <thead><tr><th>#</th><th>Issue</th><th>Video</th></tr></thead>
-    <tbody>
-      <tr><td class="n">1</td><td><b>Error list and error page disagree on the "latest" message.</b> After 3 "Card declined" and then 3 "Gateway timeout" errors in one group, the list showed one "Card declined" message and the detail page another (from a run 6 minutes earlier). The newest message, a gateway timeout, appeared in neither. Same result in 3 runs.</td><td class="v"><a href="#v7">▶ 7</a></td></tr>
-      <tr><td class="n">2</td><td><b>Session replay link from an error goes to the wrong app.</b> "View related → View session replays" searches the <i>backend</i> errors app for the trace ID and finds nothing. The frontend app's session for the same visit lists that exact trace ID in its timeline. Same result in 3 runs.</td><td class="v"><a href="#v6">▶ 6</a></td></tr>
-      <tr><td class="n">3</td><td><b>"Trace duration" is wrong.</b> It shows under 2 ms, while the trace's own <code>pageload /catalog</code> span takes 600–1,400 ms. It looks like the root span's duration, not the trace's.</td><td class="v"><a href="#v6">▶ 6</a></td></tr>
-      <tr><td class="n">4</td><td><b>An escalation setting that does nothing, silently.</b> The monitor accepts "alert the entire team after 3 min", but with no on-call rota the entire team is already alerted at minute 0. Nothing happens at minute 3, and nothing on screen says so.</td><td class="v"><a href="#v3">▶ 3</a></td></tr>
-      <tr><td class="n">5</td><td><b>RUM session list misses sessions.</b> The list returns 1 session; the raw web events contain 2 (the missing one is a 0.05 s visit).</td><td class="v"><a href="#v9">▶ 9</a></td></tr>
-      <tr><td class="n">6</td><td><b>MCP tool description is wrong.</b> <code>create_application</code> says its response holds the DSN, but it doesn't; you build <code>https://TOKEN@HOST/ID</code> yourself.</td><td class="v">—</td></tr>
-      <tr><td class="n">7</td><td><b>MCP first sign-in was read-only, with no explanation.</b> Signing in again gave full access. Reported through Better Stack's feedback tool.</td><td class="v">—</td></tr>
-    </tbody>
-  </table>
-
-  <details class="steps"><summary>Checked and ruled out (intended behaviour)</summary>
-    <ol>
-      <li>Data sent to source A's host with source B's token is stored in source B. The token decides the destination; the host only routes. A warning would still help, because the host contains the source's ID.</li>
-      <li>Malformed JSON is accepted (HTTP 202) and stored as plain text.</li>
-      <li>Logs dated 2 days ahead or 30 days back are stored with those dates, so "last 30 minutes" never shows them. A warning for future-dated logs would catch servers with a wrong clock.</li>
-      <li>"Last data received" was empty on new sources at first; it fills in after a delay.</li>
-    </ol>
-  </details>
+  <p class="lead">No serious ones. Five small ones held up when I retried them:</p>
+  <ul>
+    <li>The error list and the error page show different "latest" messages, and often neither is the newest (video 7).</li>
+    <li>"View session replays" on an error searches the wrong app and finds nothing (video 6).</li>
+    <li>"Trace duration" shows under 2 ms for a trace that contains a 700 ms page load (video 6).</li>
+    <li>"Alert the entire team after 3 minutes" does nothing when there's no on-call rota, and doesn't say so (video 3).</li>
+    <li>The visitor sessions list misses sessions that exist in the raw data (video 9).</li>
+  </ul>
 </section>
 
-<!-- ============================================================ ONBOARDING -->
-<section class="q" id="onboarding">
-  <p class="qlabel">Question 3</p>
+<section>
+  <p class="num">Question 3</p>
   <h2>What should we improve about the onboarding experience?</h2>
-  <p class="summary">Getting data in is fast. Knowing whether it arrived correctly is the hard part.</p>
-
-  <h3><span class="tag bad">Gap</span>Configuration mistakes are silent</h3>
-  <p>With a wrong token, <code>@logtail/node</code> prints <code>Unauthorized</code> to the app's console, but <code>await logger.info()</code> still <i>resolves</i> and returns the log object, exactly as it does with the correct token. A <code>try/catch</code> never fires, so the code can't tell success from failure. On Better Stack's side, the source has no rejected-requests count and no "last auth error".</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>Install <code>@logtail/node</code> and create a <code>Logtail</code> client with a fake token (<code>fake-token-123</code>) and your source's ingesting host.</li>
-      <li>Wrap <code>await logger.info('hello')</code> and <code>await logger.flush()</code> in <code>try/catch</code>, printing "resolved" or "rejected".</li>
-      <li>Run it: the console shows <code>Error: Unauthorized</code>, then "resolved".</li>
-      <li>Run the same code with the correct token: also "resolved".</li>
-      <li>In Better Stack, open the source: nothing indicates rejected data.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v1">
+  <ul>
+    <li>Getting data in is fast. Knowing whether it arrived is the hard part.</li>
+    <li>With a wrong password (token), the logging library reports success to the code, and Better Stack shows no error anywhere.</li>
+    <li>Paid features aren't labelled until you click them.</li>
+  </ul>
+  <figure>
     <video controls preload="none" poster="videos/01-wrong-token-fails-silently.jpg"><source src="videos/01-wrong-token-fails-silently.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 1 · 2:00</b> · Wrong token vs. correct token: same result for the code; nothing in Better Stack.</figcaption>
+    <figcaption><b>Video 1:</b> send a log with a fake token, then with the real one. The code sees the same result; Better Stack shows nothing.</figcaption>
   </figure>
-
-  <h3><span class="tag bad">Gap</span>Paid features aren't labelled until you click</h3>
-  <p>Incidents → Escalation policies shows an inviting "Create your first escalation policy" button with no paid label. One click lands on Billing → Change plan: "Add a responder license to use escalation policies." The message is clear and arrives quickly, but the menu item and the button should say so first. On the free plan, the only escalation left is "alert the entire team after N minutes", which does nothing for a one-person team (bug 4).</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>On a free-plan team, open Incidents → Escalation policies.</li>
-      <li>Look for any paid/licence label on the menu item or the "Create escalation policy" button.</li>
-      <li>Click the button: you land on Billing → Change plan with the responder-licence message.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v2">
+  <figure>
     <video controls preload="none" poster="videos/02-escalation-paywall.jpg"><source src="videos/02-escalation-paywall.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 2 · 1:22</b> · Recorded in the Better Stack web app: no label on the entry point, paywall after one click.</figcaption>
+    <figcaption><b>Video 2:</b> Incidents → Escalation policies → Create. No paid label until you click.</figcaption>
   </figure>
-
-  <h3><span class="tag bad">Gap</span>Small things that slow a new user down</h3>
-  <ul>
-    <li>An errors application has two similar-looking tokens, and only one works in the browser tag. Others have hit this too (public GitHub issue <code>terraform-provider-logtail#117</code>).</li>
-    <li>The OpenTelemetry guide shows only a Python example; a Node.js user works the setup out alone.</li>
-    <li>Old product names are still visible: the bot is "Better Stack Better Uptime Bot", status pages live on <code>*.betteruptime.com</code>, the SDKs are <code>@logtail/*</code>.</li>
-  </ul>
-
-  <div class="fix"><b>What I'd change:</b> a "waiting for data" state on every new source that becomes a checklist per data type (logs ✔ traces ✔ metrics ✖) and shows the last rejected attempt and why. Make the SDK reject the promise, or call an error hook, when Better Stack refuses data. Label paid features before the click.</div>
 </section>
 
-<!-- ============================================================ INCIDENTS -->
-<section class="q" id="incidents">
-  <p class="qlabel">Question 4</p>
+<section>
+  <p class="num">Question 4</p>
   <h2>What should we improve about Incidents?</h2>
-  <p class="summary">Detection and the incident timeline are excellent. Follow-up after the first alert is weak, especially on the free plan.</p>
-
-  <h3><span class="tag good">Works well</span>Fast detection, rich timeline</h3>
-  <p>I made <code>/health</code> return HTTP 503. The first failed check came 23 s later, and the incident opened at 26 s (20–29 s across three runs). The email went out 0.2 s after that. The timeline shows each region's failed check, the response body, a screenshot and a timing breakdown. When the page recovers, the incident closes on its own after a 1-minute wait, and the timeline explains that rule in plain words.</p>
-
-  <h3><span class="tag bad">Gap</span>If nobody responds, nobody is reminded</h3>
-  <p>On camera I left an incident unacknowledged for 7 minutes: one email at the start, then nothing. Nothing happened at the 3-minute "alert the entire team" step either (bug 4). Escalation policies are paid-only, so on the free plan there is no second alert at all.</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>Create a keyword monitor on a page you control, with "alert the entire team after 3 minutes" and no on-call rota.</li>
-      <li>Make the page fail (here: the 🔴 Down button on the test app) and note the time.</li>
-      <li>Don't acknowledge. Wait 5+ minutes and count the notifications.</li>
-      <li>Open the incident timeline: one "Sent an email" at the start, nothing at +3 min.</li>
-      <li>Fix the page and watch the incident auto-resolve about a minute after all regions recover.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v3">
+  <ul>
+    <li>Detection is excellent: an incident opened about 25 seconds after the site broke, with a detailed timeline.</li>
+    <li>But if nobody responds, nobody is reminded. On the free plan there's no second alert at all.</li>
+    <li>The status page turns red but posts no message for customers, and a new page starts with 88 grey "no data" days.</li>
+    <li>The monitor says "every 3 minutes" but actually checks about every 30 seconds.</li>
+  </ul>
+  <figure>
     <video controls preload="none" poster="videos/03-incident-detection-and-no-reminder.jpg"><source src="videos/03-incident-detection-and-no-reminder.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 3 · 2:55</b> · Live outage: my server's log of Better Stack's probes, then the incident timeline after 5 minutes of silence (wait cut, the clock shows real time).</figcaption>
+    <figcaption><b>Video 3:</b> break the site, don't acknowledge the alert, wait 5 minutes: one email, then silence.</figcaption>
   </figure>
-
-  <h3><span class="tag bad">Gap</span>The status page goes red but never says why</h3>
-  <p>During an outage the headline switched to "Some services are down" on its own, which is good. But no incident message was posted (0 status reports, automatic reports off), so customers get no explanation. A new status page also shows 88 grey "not monitored" days, which reads as a bad track record. The setting that shows them as operational exists but is off by default.</p>
-
-  <h3><span class="tag bad">Gap</span>"Check every 3 minutes" isn't what happens</h3>
-  <p>The monitor is set to 3 minutes, but my server logged 231 probes in 118 quiet minutes: a median gap of 31 s, rotating between regions. Faster is nice, but the setting doesn't describe reality, which makes detection time hard to predict.</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>Open a new status page in a private window: count the grey days in the history bar.</li>
-      <li>Break the monitored page, wait 90 s, reload the status page: the headline goes red, but there's no incident post.</li>
-      <li>On the monitored server, log every request from the "Better Uptime Bot" user agent for an hour and compute the gaps between them.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v4">
+  <figure>
     <video controls preload="none" poster="videos/04-status-page-and-check-frequency.jpg"><source src="videos/04-status-page-and-check-frequency.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 4 · 1:52</b> · The public status page before and during an outage, then the real probe frequency from my server's log.</figcaption>
+    <figcaption><b>Video 4:</b> the status page before and during an outage, and the real gap between checks.</figcaption>
   </figure>
-
-  <div class="fix"><b>What I'd change:</b> on every plan, one reminder when an incident is still unacknowledged after N minutes. Warn when an escalation step has nobody new to notify. Make "show unmonitored days as operational" the default, and prompt for an incident message when the status page goes red. Explain the real check behaviour next to "check frequency".</div>
 </section>
 
-<!-- ============================================================ TELEMETRY -->
-<section class="q" id="telemetry">
-  <p class="qlabel">Question 5</p>
+<section>
+  <p class="num">Question 5</p>
   <h2>What should we improve about Telemetry?</h2>
-  <p class="summary">Ingestion is fast and tolerant, and the links between signals mostly work. Bad or missing data goes unannounced.</p>
-
-  <h3><span class="tag good">Works well</span>One failure, end to end: 2 of 3 hops</h3>
-  <p>This was the key test. A customer's purchase fails with HTTP 409. From that error in Error tracking, <b>View related</b> offers logs, traces and session replays, all pre-filtered by the error's trace ID, so there's no copy-pasting.</p>
   <ul>
-    <li><b>Error → trace ✔</b>: the browser tag sends a <code>traceparent</code> header, so the trace holds the browser's <code>pageload /catalog</code> span next to the server's spans. Browser and server, one trace.</li>
-    <li><b>Error → logs ✔</b>: the server's "checkout failed: out of stock" line, same trace ID.</li>
-    <li><b>Error → session ✖</b>: "No session replays found", because the link searches the wrong app (bug 2).</li>
+    <li>Following one failure works well: from an error, two clicks reach its trace (including the visitor's browser) and its logs. Only the link to the visitor's session is broken.</li>
+    <li>Bad data is accepted silently: one odd value changes how a whole field is typed.</li>
+    <li>Missing data is invisible: when metrics stopped arriving, nothing said so.</li>
   </ul>
-  <p>About 8 clicks in total. A small issue on the way: "Trace duration" is wrong (bug 3).</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>On a page with the Better Stack browser tag, trigger a request that fails on the server and is captured by the Sentry SDK (here: Buy "Green Teapot" on <code>/catalog</code>).</li>
-      <li>Error tracking → backend app → open the error.</li>
-      <li>Click <b>View related</b> → <b>View traces</b>, then open the request's span: the trace includes browser spans.</li>
-      <li>Back on the error, <b>View related</b> → <b>View logs</b>: the matching log line.</li>
-      <li><b>View related</b> → <b>View session replays</b>: "No session replays found". Note the app filter is the backend app.</li>
-      <li>Real user monitoring → frontend app → Session replays: the visit's session is there.</li>
-    </ol>
-    <p class="note">For the recording, the headless browser had the tag's official <code>collectBots: true</code> switch on, because headless Chrome is otherwise filtered as a bot.</p>
-  </details>
-  <figure class="video" id="v6">
+  <figure>
     <video controls preload="none" poster="videos/06-one-failure-end-to-end.jpg"><source src="videos/06-one-failure-end-to-end.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 6 · 3:30</b> · Recorded in the Better Stack web app, with a click counter on screen.</figcaption>
+    <figcaption><b>Video 6:</b> a purchase fails, then from that error: trace ✔, logs ✔, session replay ✖.</figcaption>
   </figure>
-
-  <h3><span class="tag bad">Gap</span>Bad data and missing data go unannounced</h3>
-  <ul>
-    <li><b>One bad value changes a field's type.</b> One log with <code>duration_ms: "fast"</code> made the field list report <code>duration_ms</code> as <code>String</code>. One log with <code>level: 3</code> made it report <code>level</code> as <code>Int64</code>, though every other log sends text, and "3" now appears as its own level. Every odd log got HTTP 202 and no warning.</li>
-    <li><b>Missing data is invisible.</b> For 25 minutes my metrics config was wrong (my mistake): traces arrived, metrics didn't, and the source gave no hint. The source record offers only a "last data on" <i>date</i>, while one SQL query gives the last log, span and metric times.</li>
-  </ul>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>Send a few logs with <code>duration_ms: 3000</code>, then one with <code>duration_ms: "fast"</code> and one with <code>level: 3</code> (here: 🐢 Slow request, then 🧪 Malformed events).</li>
-      <li>Check the source's field list: <code>duration_ms</code> is String, <code>level</code> is Int64.</li>
-      <li>Send traces but no metrics to an OpenTelemetry source; look for any per-type status on the source.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v5">
+  <figure>
     <video controls preload="none" poster="videos/05-telemetry-bad-and-missing-data.jpg"><source src="videos/05-telemetry-bad-and-missing-data.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 5 · 1:32</b> · Odd logs accepted silently; field types flipped; no per-type status.</figcaption>
+    <figcaption><b>Video 5:</b> send a few malformed logs and see how Better Stack describes the fields afterwards.</figcaption>
   </figure>
-
-  <h3><span class="tag bad">Gap</span>Setup noise and cost visibility</h3>
-  <ul>
-    <li>The standard OpenTelemetry Node setup also traced the app's own uploads to Better Stack: about half my traces were noise until I added ignore rules. The guide could include them.</li>
-    <li>Cost is hard to predict: the usage page showed $0 for 23 products with no volumes, and the price list has 626 line items. Better Stack auto-created 30 metrics from my spans, some with very high cardinality (e.g. every database query text), with no cost hint.</li>
-  </ul>
-
-  <div class="fix"><b>What I'd change:</b> on every source, show the last time each data type arrived. Flag type conflicts and future timestamps as they arrive. Fix the session-replay link. Show estimated monthly volume, even on the free plan.</div>
 </section>
 
-<!-- ============================================================ ERRORS -->
-<section class="q" id="errors">
-  <p class="qlabel">Question 6</p>
+<section>
+  <p class="num">Question 6</p>
   <h2>What should we improve about Error tracking?</h2>
-  <p class="summary">Releases and regression detection work with no setup. Grouping is the weak spot.</p>
-
-  <h3><span class="tag bad">Gap</span>Two different problems become one group</h3>
-  <p>"Card declined…" and "Gateway timeout…" are thrown from the same line of code, so Better Stack merges them into one group. The group shows a single message, and not even the newest (bug 1), so the second problem is invisible. Splitting them requires writing VRL. Similarly, when the failing line moved into another function, the same bug became a new group and the old groups stayed open.</p>
-
-  <h3><span class="tag bad">Gap</span>"Unhandled" doesn't mean what Sentry users think</h3>
-  <p>Better Stack's own API docs define "unhandled" as "Nobody has triaged the error yet", and every new group starts there. An error my code caught on purpose (the SDK sends <code>handled: true</code>) was labelled unhandled, then switched to unresolved on its own. There's no separate handled/unhandled badge. Anyone coming from Sentry, where "unhandled" means "crashed", will misread it.</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>Throw two errors of the same class with different messages from one line (here: 💥 Payment declined ×3, 💥 Gateway timeout ×3).</li>
-      <li>Error tracking → backend app: one group. Compare its message in the list and on the detail page with the newest occurrence.</li>
-      <li>Capture an error your code catches (<code>Sentry.captureException</code> in a <code>catch</code>; here: 🩹 Handled error) and look at its state label.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v7">
+  <ul>
+    <li>Two different problems thrown from the same line of code end up in one group, and the second one disappears from view. Splitting them requires writing code.</li>
+    <li>"Unhandled" means "not reviewed yet" here, not "crashed" as in Sentry, which is confusing.</li>
+    <li>Releases work well: a fixed error that comes back is flagged, but up to a minute late.</li>
+  </ul>
+  <figure>
     <video controls preload="none" poster="videos/07-error-grouping-and-unhandled.jpg"><source src="videos/07-error-grouping-and-unhandled.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 7 · 1:26</b> · Six errors from one line become one group; the messages shown don't match; the "unhandled" label.</figcaption>
+    <figcaption><b>Video 7:</b> trigger "Card declined" and "Gateway timeout" three times each and see how they're grouped.</figcaption>
   </figure>
-
-  <h3><span class="tag good">Works well</span>Releases and "it came back"</h3>
-  <p>Releases are picked up automatically. A resolved error that comes back in a new release is flagged "reoccurred". <span class="tag bad">But</span> it's late: after the new occurrence is counted, the state keeps saying "resolved" for 12 s to over a minute (three tries; 54–74 s on camera).</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li>Resolve an error group.</li>
-      <li>Deploy a new release (here: <code>APP_RELEASE=testbed@1.0.4</code>) and trigger the same error once.</li>
-      <li>Refresh the group every 10 s: the occurrence time updates first, the state flips to "reoccurred" later.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v8">
+  <figure>
     <video controls preload="none" poster="videos/08-resolve-release-reoccurred.jpg"><source src="videos/08-resolve-release-reoccurred.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 8 · 1:53</b> · Real deploy of a new release, then polling the error's state every ~10 s.</figcaption>
+    <figcaption><b>Video 8:</b> resolve an error, ship a new release, trigger it again, and time how long until it's flagged.</figcaption>
   </figure>
-
-  <div class="fix"><b>What I'd change:</b> "Split by message" and "Merge into…" buttons, and suggest a merge when a new group looks like an open one. Rename "unhandled" to "new" and show caught/uncaught as its own badge. Flip to "reoccurred" at the moment the occurrence is counted.</div>
 </section>
 
-<!-- ============================================================ RUM -->
-<section class="q" id="rum">
-  <p class="qlabel">Question 7</p>
+<section>
+  <p class="num">Question 7</p>
   <h2>What should we improve about Real user monitoring?</h2>
-  <p class="summary">One tag gives errors, web vitals, analytics and replays: a strong offer. But it's heavy, and the early data is hard to trust.</p>
-
-  <h3><span class="tag bad">Gap</span>The tag script is heavy</h3>
-  <p>Better Stack's RUM setup asks you to add a snippet to every page; it loads <code>https://betterstack.net/b.js?t=&lt;app token&gt;</code>. That script is 347 KB uncompressed, about 100 KB over the wire, and cached for only 60 s. It bundles the Sentry SDK and the rrweb session-replay recorder even if you only want web vitals. A tool that measures page speed adds weight to every page it measures.</p>
-
-  <h3><span class="tag bad">Gap</span>Bots can count as visitors</h3>
-  <p>The tag catches obvious bots: headless Chrome was detected and the tag switched itself off. But the very first "visitor" on my new site had a user agent saying Linux, <code>platform: "Win32"</code>, and a window exactly the size of a 1600×1200 screen. It was stored with <code>is_bot: false</code>. On a new site with little traffic, visits like that distort every average. The session list also missed one of the two sessions (bug 5).</p>
-  <details class="steps"><summary>Steps to reproduce</summary>
-    <ol>
-      <li><code>curl</code> your <code>b.js</code> URL with and without <code>Accept-Encoding: br</code> and compare sizes; check <code>cache-control</code>; search the file for <code>rrweb</code> and <code>@sentry/browser</code>.</li>
-      <li>Open your site in headless Chrome: the console says "Likely bot: web events and replays are off".</li>
-      <li>On a brand-new site, look at the first sessions' raw web events: compare <code>user_agent</code>, <code>platform</code>, screen and window size, and <code>is_bot</code>.</li>
-      <li>Compare the number of sessions in the list with the distinct <code>session_id</code>s in the raw events.</li>
-    </ol>
-  </details>
-  <figure class="video" id="v9">
+  <ul>
+    <li>One script gives errors, page speed and session replays, which is a strong offer.</li>
+    <li>But the script is heavy (about 100 KB to download) because it always includes the replay recorder.</li>
+    <li>A robot with contradictory browser details was counted as a real visitor.</li>
+    <li>Privacy defaults lean towards collecting: every visit is recorded and IP addresses are stored.</li>
+  </ul>
+  <figure>
     <video controls preload="none" poster="videos/09-rum-script-weight-and-bots.jpg"><source src="videos/09-rum-script-weight-and-bots.mp4" type="video/mp4"></video>
-    <figcaption><b>Video 9 · 1:30</b> · Where <code>b.js</code> comes from, its real size, what's inside, and the bot session.</figcaption>
+    <figcaption><b>Video 9:</b> measure the script's size, see what's inside, and look at the first "visitor".</figcaption>
   </figure>
-
-  <h3><span class="tag bad">Gap</span>Privacy defaults lean towards collecting</h3>
-  <p>Every session is recorded for replay, on-page text isn't masked (only form inputs are), and visitor IP addresses are stored and shown on the session page. A team that must follow GDPR has to find and change these before installing, and the install guide doesn't point to them.</p>
-
-  <div class="fix"><b>What I'd change:</b> offer a light "vitals + errors" tag without replay and Sentry, and show the size difference during setup. Flag sessions with contradictory device data as likely bots. Mask page text in replays by default, and link the privacy settings from the install guide.</div>
 </section>
 
-<footer id="how">
-  <p><b>How the videos were made.</b> Videos 1, 3–5 and 7–9 film a terminal and the live test app in a headless browser. Commands run for real and their output is unedited; tokens are masked. Better Stack's results in those videos were read live through its API and are labelled "Better Stack API" on screen. Videos 2 and 6 drive the logged-in Better Stack web app. Waits (ingestion, a 5-minute "nobody responds" period, a deploy) are cut out; the on-screen UTC clock shows the real time that passed.</p>
-  <p>Better Stack IDs, for anyone checking: OpenTelemetry source 2887682, logs source 2887683, errors apps 2887684 (backend) and 2887685 (frontend), monitor 5368781, incidents 1064299384, 1064300736 and 1064683932, status page 278748.</p>
+<footer>
+  Tested 7–8 December 2026, free plan. In some videos, Better Stack's results are read through its API and labelled on screen; waiting periods are cut, and the on-screen clock shows the real time.
 </footer>
 
 </main>
